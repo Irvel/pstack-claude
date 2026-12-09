@@ -1,30 +1,27 @@
 {
   "name": "pstack",
-  "displayName": "pstack (Claude Code port)",
-  "version": "0.9.144",
-  "description": "If you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence. Ported from cursor/plugins/pstack to Claude Code. Original pstack by Lauren Tan (poteto).",
+  "displayName": "pstack (unified frontier edition)",
+  "version": "1.0.0",
+  "description": "Streamlined pstack engineering workflows for frontier models across Claude Code, Codex, and Antigravity: real-artifact verification, fresh-eyes review, minimal diffs, and prompt-driven autonomy.",
   "author": {
-    "name": "Michael Denyer",
-    "url": "https://github.com/michael-denyer"
+    "name": "Irvel Nduva",
+    "url": "https://github.com/Irvel"
   },
-  "homepage": "https://github.com/michael-denyer/pstack-claude",
-  "repository": "https://github.com/michael-denyer/pstack-claude",
+  "homepage": "https://github.com/Irvel/pstack-claude",
+  "repository": "https://github.com/Irvel/pstack-claude",
   "license": "MIT",
+  "hooks": "./hooks/claude-hooks.json",
   "keywords": [
     "pstack",
     "poteto-mode",
     "workflow",
-    "principles",
-    "agent-style",
     "subagents",
     "unslop",
     "claude-code",
+    "codex",
+    "antigravity",
     "skills",
     "code-review",
-    "parallel-agents",
-    "codex",
-    "opencode",
-    "gemini-cli",
-    "prime-agent"
+    "parallel-agents"
   ]
 }

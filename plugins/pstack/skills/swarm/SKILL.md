@@ -1,58 +1,34 @@
 ---
 name: swarm
-description: "Fan out N parallel workers, drain them, and return one report. Use for /swarm, 'swarm this', or parallel coverage, races, gauntlets, and exploration."
+description: "Fan out N parallel workers, drain them, and return one consolidated report. Use for /swarm, 'swarm this', or parallel coverage, races, gauntlets, and multi-slice exploration."
 ---
 
 # Swarm
 
-On Codex, read the [platform mapping](../poteto-mode/references/codex-tools.md), including its per-skill notes, before following this skill.
-
-On GitHub Copilot, read the [platform mapping](../poteto-mode/references/copilot-tools.md), including its per-skill notes, before following this skill.
-
-On Muse, read the [platform mapping](../poteto-mode/references/muse-tools.md), including its per-skill notes, before following this skill.
-
-On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md), including its per-skill notes, before following this skill.
-
-## Start
-
-Open a todolist with one entry per phase before launching anything.
-
-1. Frame
-2. Fan out
-3. Aggregate
-4. Report
+Track the phases in your runtime's task-list tool: Frame, Fan out, Aggregate, Report.
 
 ## Phase A: Frame
 
 1. State the done predicate and the artifact or report the swarm must return.
-2. Choose the shape. Partition into slices, race N workers on identical briefs, or mix both. For a race or mixed shape, declare `first pass`, `rank all`, or `best-of` before spawning.
-3. Pick the worker model from the `swarm workers` line in `pstack-models.md`. If the sheet or that line is missing, use the default in [Models](#models). For `auto` or `inherit-parent`, omit `model` so the workers run on the parent model. If the `Agent` tool rejects a slug, use the default and say so. If it rejects the default, use the closest valid slug of the same family from its error message. For a model race, name each arm's model up front. Pick each subagent's reasoning level for the job, per the Subagents section of the **poteto-mode** skill.
-4. Give each worker its own writable output when it writes. When workers verify or measure commits, each brief names the exact SHAs. A measurement brief also names the method (sample count, what one sample is, order). The worker records both in its result.
+2. Choose the shape: partition into disjoint slices, race N workers on identical briefs, or mix both. For a race, declare `first pass`, `rank all`, or `best-of` up front.
+3. Choose the agent type per slice:
+   - Read-only coverage/audits/verification → `pstack-researcher` or `pstack-reviewer` (shared/inherited workspace).
+   - Concurrent file writes → `poteto-agent` in an isolated branch/worktree so each worker gets its own checkout.
+   - Pick a model tier that fits the job (use a lighter model for mechanical lookups/checks when available).
+4. When workers verify or measure commits, include the exact commit SHAs and measurement method (sample count, unit, order) in every brief.
 
 ## Phase B: Fan out
 
-Spawn all N workers in one message with `subagent_type: "general-purpose"`, `run_in_background: true`, and the step 3 model, left unset for `auto` or `inherit-parent`. Claude Code subagents all run on this machine, so isolation comes from the worktree or output directory assigned in Phase A, not from a remote environment.
+Spawn all N subagents in parallel in one turn.
 
-When a worker must start from a non-default branch, check that branch out in the worker's own worktree and name the worktree path in its brief.
+Every brief must stand alone: goal, scope, exact slice or race arm, how to verify, and what to report. Require reports to use `PASS`, `ISSUES`, or `BLOCKED` with concrete evidence. A worker that finds defects lists every defect it can prove, not only the first.
 
-Every brief stands alone. Include the goal, scope, exact slice or race arm, how to verify, and what to report. Reports use `PASS`, `ISSUES`, or `BLOCKED` with evidence. A worker that can prove a defect reports `ISSUES` and lists every issue it can prove, not only the first.
-
-If a worker drops out, proceed with N-1 and note it.
+If a worker drops out, proceed with N-1 and note it. Recover diffs from any isolated worker before removing or killing it.
 
 ## Phase C: Aggregate
 
-Read the terminal results. Drop a result that does not record the SHAs and method its brief names, and respawn that worker once. After a second miss, record a gap. A gap does not count as a pass. For coverage, every required slice needs a result. For a race, apply the selection rule declared up front. Use first pass, rank all, or best-of. Do not paste raw worker dumps.
+Wait for results using your runtime's native subagent completion notification or wait tool — never poll with shell `sleep`. Drop any result missing required SHAs/evidence and respawn once; after a second miss, record a gap (a gap is not a pass). Apply the declared race rule or verify all slices are covered. Do not paste raw worker dumps.
 
 ## Phase D: Report
 
-Return one consolidated in-chat report with a result table, issue one-liners, gaps or dropouts, and the race rule when used.
-
-## Models
-
-Role defaults, stamped from `plugins/pstack/models.json` (edit there, rerun `tools/generate.mjs`). A matching role line in the `pstack-models.md` override sheet overrides each at runtime; `/setup-pstack` writes it and lists its path per runtime.
-
-- swarm workers: `opus`
-
-## Reasoning effort
-
-A role value in the override sheet may name a reasoning effort after its model, as in `opus @xhigh`. Levels on Claude Code: `low`, `medium`, `high`, `xhigh`, `max`. Which ones apply depends on the model. A value without `@` takes the sheet's `default effort` line, a level or `session`, and `session` when the sheet has no such line. On Claude Code, `session` sets no effort. On other runtimes, follow the platform mapping for `session`. Strip the suffix before reading the model: `inherit-parent` or `auto` still omits `model` at every level, and a model name is passed as `model`. Pass the level as the dispatch's effort field and keep the `subagent_type` you would otherwise use. That is `effort` on the Claude Code `Agent` call and `reasoning_effort` on Codex's `spawn_agent`. On Muse it is `effort` on a Workflow child; a `subagent_spawn` dispatch keeps the session's effort.
+Return one consolidated report: result table, issue one-liners with evidence, gaps/dropouts, and race rule if used.

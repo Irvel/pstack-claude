@@ -1,51 +1,13 @@
 {
   "name": "pstack",
   "private": true,
-  "version": "0.9.144",
-  "description": "If you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence. Pi and OpenCode package of the Claude Code plugin; skills are shared, and runtime mappings translate tool names. Original pstack by Lauren Tan (poteto).",
+  "version": "1.0.0",
+  "description": "Unified streamlined pstack plugin for Claude Code, Codex, and Antigravity.",
   "author": {
-    "name": "Michael Denyer",
-    "url": "https://github.com/michael-denyer"
+    "name": "Irvel Nduva",
+    "url": "https://github.com/Irvel"
   },
-  "homepage": "https://github.com/michael-denyer/pstack-claude",
-  "repository": "https://github.com/michael-denyer/pstack-claude",
-  "license": "MIT",
-  "keywords": [
-    "pi-package",
-    "pstack",
-    "poteto-mode",
-    "workflow",
-    "principles",
-    "agent-style",
-    "subagents",
-    "unslop",
-    "claude-code",
-    "skills",
-    "code-review",
-    "parallel-agents",
-    "codex",
-    "opencode",
-    "gemini-cli",
-    "prime-agent"
-  ],
-  "pi": {
-    "skills": [
-      "./plugins/pstack/skills"
-    ],
-    "extensions": [
-      "./plugins/pstack/pi/index.ts"
-    ]
-  },
-  "exports": {
-    "./server": "./plugins/pstack/opencode/index.js"
-  },
-  "peerDependencies": {
-    "@earendil-works/pi-coding-agent": "*",
-    "typebox": "*"
-  },
-  "peerDependenciesMeta": {
-    "@earendil-works/pi-coding-agent": {
-      "optional": true
-    }
-  }
+  "homepage": "https://github.com/Irvel/pstack-claude",
+  "repository": "https://github.com/Irvel/pstack-claude",
+  "license": "MIT"
 }

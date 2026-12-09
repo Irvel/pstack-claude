@@ -11,7 +11,7 @@ It routes to the right pstack skill from there. For smaller tasks, such as a con
 
 When the intent is already specific, enter that skill directly: `architect`, `how`, `why`, `arena`, `interrogate`.
 
-Resolve every Claude tool, model, and built-in skill a pstack skill names through the Antigravity mapping in the `poteto-mode` skill directory, `references/agy-tools.md`.
+Resolve runtime-specific tool names, model tiers, and paths via `references/agy-tools.md` inside the `poteto-mode` skill directory.
 
-User instructions (`GEMINI.md`, `AGENTS.md`, direct requests) take precedence. Other session-start mandates still apply. Their skill checks run as before, and when a task meets the criteria above they route implementation through poteto-mode.
+User instructions (`GEMINI.md`, `AGENTS.md`, and direct prompt instructions — including autonomy, merge, push, and review bars) always take precedence over skill defaults.
 </EXTREMELY_IMPORTANT>

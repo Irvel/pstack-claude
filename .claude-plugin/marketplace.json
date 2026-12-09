@@ -1,16 +1,16 @@
 {
   "name": "pstack-claude",
   "owner": {
-    "name": "Michael Denyer",
-    "url": "https://github.com/michael-denyer"
+    "name": "Irvel Nduva",
+    "url": "https://github.com/Irvel"
   },
-  "description": "Claude Code port of poteto's pstack. Rigorous agent workflows with Cursor primitives translated to Claude Code equivalents.",
+  "description": "Unified streamlined pstack plugin for Claude Code, Codex, and Antigravity.",
   "plugins": [
     {
       "name": "pstack",
       "source": "./plugins/pstack",
-      "description": "If you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence. Original pstack by Lauren Tan (poteto).",
-      "version": "0.9.144"
+      "description": "Streamlined pstack engineering workflows for frontier models across Claude Code, Codex, and Antigravity: real-artifact verification, fresh-eyes review, minimal diffs, and prompt-driven autonomy.",
+      "version": "1.0.0"
     }
   ]
 }

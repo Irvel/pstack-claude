@@ -1,25 +1,21 @@
 ### Perf issue
 
-**You own the measurement story. Plan, review, verify the numbers.** Tie every fix to a measurement, don't read source instead of measuring.
+**You own the measurement story. Measure first, fix the measured cause, prove the delta.** Never claim a speedup from reading source alone.
 
-1. Capture a baseline trace via the matching driver skill. Vet the baseline, and each later number, with the **benchmark-checklist** skill.
-2. Trace the code to ground hypotheses. Don't claim a perf ceiling without running it first.
-   Try the performance mantras in order, cheapest first:
-   1. Don't do it. Stop work whose result nothing uses rather than cheapening it.
+1. **Capture a baseline trace** on the real workload/surface. Vet the baseline — and every later number — with `benchmark-checklist`.
+2. **Ground hypotheses in the trace.** Try the performance mantras in order, cheapest first, stopping once an earlier mantra meets the target:
+   1. Don't do it (stop work whose result nothing uses).
    2. Do it, but don't do it again.
    3. Do it less.
    4. Do it later.
    5. Do it when they're not looking.
    6. Do it concurrently.
    7. Do it cheaper.
+3. **Implement and verify one change at a time.** If the fix crosses module boundaries, run `architect` first. Verify each attempt against the baseline before stacking another change. Capture a post-fix trace.
+4. **Compare artifacts directly** (parsed JSON/SQLite/diff, median & spread across runs). "Inconclusive" or wrong-surface is not a pass.
+5. **Fresh-eyes check** (for non-trivial changes): spawn `pstack-reviewer` to verify no behavioral regressions or benchmark artifacts crept in.
+6. **If shipping a PR**, cite the baseline/post-fix numbers and artifact path, and run `playbooks/opening-a-pr.md`.
 
-   When an earlier mantra meets the target, stop.
-3. Plan the fix from the trace. If it crosses a function boundary, `architect` first. Delegate implementation to a subagent using your configured perf-issue model (default in poteto-mode's Models section). Pick each subagent's reasoning level for the job, per the Subagents section. Review the diff. Capture a post-fix trace.
-   Apply the **sequence-verifiable-units** principle skill, verifying each attempt before trying the next.
-4. Parse and compare the artifacts (JSON to sqlite, diff). "Inconclusive" or wrong-surface is not a pass. Flag it.
-5. Cite the measurement in the PR.
-6. Run **Opening a PR**.
+For sustained multi-iteration optimization against a target, use `playbooks/hillclimb.md`.
 
-For sustained improvement against a metric rather than a one-off fix, use the Hillclimb playbook (`playbooks/hillclimb.md`).
-
-**Reply:** baseline number, post-fix number, delta, artifact path.
+**Reply:** baseline number, post-fix number, delta, limiter, and artifact/command used.
