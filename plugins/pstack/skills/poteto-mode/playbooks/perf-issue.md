@@ -13,8 +13,7 @@
    7. Do it cheaper.
 3. **Implement and verify one change at a time.** If the fix crosses module boundaries, run `architect` first. Verify each attempt against the baseline before stacking another change. Capture a post-fix trace.
 4. **Compare artifacts directly** (parsed JSON/SQLite/diff, median & spread across runs). "Inconclusive" or wrong-surface is not a pass.
-5. **Fresh-eyes check** (for non-trivial changes): spawn `pstack-reviewer` to verify no behavioral regressions or benchmark artifacts crept in.
-6. **If shipping a PR**, cite the baseline/post-fix numbers and artifact path, and run `playbooks/opening-a-pr.md`.
+5. **If shipping a PR**, cite the baseline/post-fix numbers and artifact path, and run `playbooks/opening-a-pr.md`.
 
 For sustained multi-iteration optimization against a target, use `playbooks/hillclimb.md`.
 

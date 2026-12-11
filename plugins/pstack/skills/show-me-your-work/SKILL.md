@@ -62,16 +62,14 @@ At the end of the run, before handing back, check the log told the truth. Read t
 
 Correct the log, not the story. The audit never edits or removes a row, even an invented one. When a row records neither a real decision nor a real action, or its claim or evidence is wrong, add a row that supersedes it with what actually happened and a pointer that resolves. This audit does not check rows outside this run's stretches. If this run's own work shows one of them is wrong, supersede it like any wrong call.
 
-## Independent review of the trail
+## Flag what needs attention
 
-Before handing back, spawn a fresh `pstack-reviewer` subagent. Self-review is not a substitute. The reviewer reads the audit trail and the run's transcript, then flags what the user should pay attention to — not a redo of the work, a scan for what's suboptimal or risky:
+Every reply for a run that produced a trail ends with an "Attention" section pointing the user at what's suboptimal or risky (pointing to specific rows or moments; "No flags" is a valid value):
 
 - Decisions logged with weak or absent evidence.
 - Verification steps skipped or claimed without proof in the transcript.
 - Choices that look risky in hindsight (premature, scope-creeping, papering over a symptom).
 - Gaps the user would otherwise miss on a casual skim.
-
-Every reply for a run that produced a trail ends with an "Attention" section. Lead with the reviewer agent/tier on its own line (for example `reviewed by pstack-reviewer (pro)` — do not claim a different vendor when running on the same model family), then list each flag pointing to specific rows or moments. "No flags" is a valid value.
 
 ## Reviewing the trail
 

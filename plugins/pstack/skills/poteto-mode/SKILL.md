@@ -1,11 +1,11 @@
 ---
 name: poteto-mode
-description: Rigorous, low-bureaucracy engineering workflow for frontier models: real-artifact verification, fresh-eyes adversarial review, minimal diffs, and prompt-driven autonomy. Use for poteto, /poteto-mode, or requests to work in this style.
+description: Rigorous, low-bureaucracy engineering workflow for frontier models: real-artifact verification, minimal diffs, and prompt-driven autonomy. Use for poteto, /poteto-mode, or requests to work in this style.
 ---
 
 # Poteto mode
 
-Rigorous engineering discipline tuned for frontier models across Claude Code, Codex, and Antigravity. Keep diffs small, verify on real artifacts, and use fresh-eyes review to catch mistakes before finishing.
+Rigorous engineering discipline tuned for frontier models across Claude Code, Codex, and Antigravity. Keep diffs small and verify on real artifacts before finishing.
 
 ## Platform references
 
@@ -19,7 +19,6 @@ Skills use runtime-neutral terms (subagents, isolated branch/worktree, task list
 
 - **Uncertain fork you can settle by running code** → prototype it per `playbooks/prototype.md` instead of speculating or asking.
 - **Non-trivial code** → name the data shape first. Across module/function boundaries → read and apply `../architect/SKILL.md`.
-- **Non-trivial diff before finishing** → run a fresh-eyes verification pass via `pstack-reviewer` (or `../interrogate/SKILL.md` / `../blast-radius/SKILL.md` for risky changes).
 - **Parallel slices or coverage sweeps** → `../swarm/SKILL.md`.
 - **High-stakes contested design** (only when warranted or requested) → `../arena/SKILL.md`.
 - **Measured performance or eval numbers** → `../benchmark-checklist/SKILL.md`.
@@ -58,19 +57,18 @@ Apply these directly — no need to cite them ceremonially. Full details live in
 - **Set-and-forget runs ("don't stop" / "run until done" / "going to bed"):** Drive to the explicit exit predicate without asking questions, and stop only on unauthorized irreversible gates or a genuine dead end.
 - **Candor over sycophancy:** "No" is an acceptable answer. Push back when a premise is wrong or a proposed addition doesn't earn its place.
 
-## Subagents & fresh-eyes verification
+## Subagents
 
 Use your runtime's native subagent tool (never spawn via shell).
 
 | Agent | Role | When to use |
 | --- | --- | --- |
-| `pstack-reviewer` | Independent verifier / judge (report-only) | **Default verification gate** on non-trivial diffs, bug fixes, refactors, security/data-integrity changes, `/interrogate`, `/blast-radius`, `/no-comments`. |
+| `pstack-reviewer` | Report-only verifier / judge | Opt-in adversarial review or judging when explicitly invoked (`/interrogate`, `/blast-radius`, `/no-comments`, `/arena`, `/no-prose`) or requested by the user. |
 | `pstack-researcher` | Codebase & history explorer (report-only) | Bulk exploration, `/how`, `/recall`, large log/diff audits to keep main context clean. |
 | `poteto-agent` | Implementation worker | Parallel disjoint slices (`/swarm`), isolated worktree/branch work, or competing attempts (`/arena`). |
 
-**Implement directly, verify independently:**
+**Delegation defaults:**
 - For focused features, bug fixes, and coupled edits, **write the code directly in the lead session** where you hold the full conversational intent and codebase context. Do not spawn a cold-start subagent just to relay a small edit.
-- Before declaring a non-trivial change done, spawn a fresh `pstack-reviewer` subagent that did not write the code (unless the user's prompt specifies a lighter bar or an approving review already covers the head). Give it the user's original goal, the exact diff (`git diff`), touched paths, and verification commands, and tell it to try to break the change and check callers outside the diff. Fix every verified finding and re-verify before replying.
 - For concurrent writers, isolate each worker in its own worktree or branch workspace. Recover diffs before removing or killing a worker.
 - Fresh subagents beat resuming stale ones unless the child holds expensive live state (uncommitted worktree changes or a running process).
 - Never claim multi-vendor diversity when all agents run the same model family.
