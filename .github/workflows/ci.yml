@@ -4,6 +4,9 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Push events start no workflow on this fork until Actions is enabled for
+  # it in the repository's Actions tab; a manual run works either way.
+  workflow_dispatch:
 
 permissions:
   contents: read
