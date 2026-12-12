@@ -23,7 +23,7 @@ The default entry point is `/poteto-mode`, which routes to playbooks and calls o
 
 | The user wants to | Skill |
 | --- | --- |
-| Run a non-trivial task with rigor and real-artifact verification | [`/poteto-mode`](../poteto-mode/SKILL.md) |
+| Run a non-trivial task with rigor and fresh-eyes verification | [`/poteto-mode`](../poteto-mode/SKILL.md) |
 | Confirm the agent understood a messy or ambiguous goal before starting | [`/in-your-own-words`](../in-your-own-words/SKILL.md) |
 | Deepen a prompt before running it (returns prompt, does not execute) | [`/sharpen`](../sharpen/SKILL.md) |
 | Learn expert terminology and reframe a problem description | [`/reframe`](../reframe/SKILL.md) |
