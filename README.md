@@ -32,8 +32,9 @@ This stages `plugins/pstack` with Antigravity agent `tools:` frontmatter (keepin
 
 ## Validate
 ```sh
-node tools/validate-skills.mjs plugins/pstack/skills
+bun tools/generate.mjs --check
+bun test
 claude plugin validate plugins/pstack
-agy plugin validate plugins/pstack --strict
 node tools/install-agy.mjs --dry-run
 ```
+`tools/generate.mjs` stamps `VERSION` into every manifest (run it without `--check` after a version bump) and checks the plugin's frontmatter, links, layout, and hooks. [CONTRIBUTING.md](CONTRIBUTING.md) lists each check and the release steps.

@@ -1,6 +1,18 @@
 # CHANGES
 
-This file is the release changelog, with one `## <version> - <title>` entry per release, newest first. The Cursor-to-Claude rewrite rules live in [`tools/substitutions.json`](tools/substitutions.json), and the [sync boundary](CONTRIBUTING.md#the-sync-boundary) in `CONTRIBUTING.md` defines how a change to upstream's skill content is declared.
+This file is the release changelog, with one `## <version> - <title>` entry per release, newest first. Entries before 1.0.0 describe the multi-runtime port this fork started from.
+
+## 1.0.2 - restore the pstack-reviewer self-review step
+
+Reverts 1.0.1. poteto-mode again spawns a fresh `pstack-reviewer` on a non-trivial diff before finishing, and the playbooks, `figure-it-out`, `poteto-help`, and `show-me-your-work` again name that pass.
+
+## 1.0.1 - make pstack-reviewer opt-in
+
+poteto-mode no longer spawns a `pstack-reviewer` on every non-trivial diff. The reviewer runs only from `/interrogate`, `/blast-radius`, `/no-comments`, `/arena`, `/no-prose`, or when the user asks. Passing checks and an approving bot review count as the verdict.
+
+## 1.0.0 - one streamlined plugin for Claude Code, Codex, and Antigravity
+
+The plugin now targets three runtimes from one skills tree, with a tool mapping for each in `poteto-mode/references/` (`claude-tools.md`, `codex-tools.md`, `agy-tools.md`). The Pi, OpenCode, GitHub Copilot, Muse, MiniMax Code, Kimi, Grok, and OMP adapters are gone. The 24 `principle-*` skills are now one file, `poteto-mode/references/principles.md`. The catalog is down to 27 skills and 3 agents (`poteto-agent`, `pstack-reviewer`, `pstack-researcher`). The user's prompt overrides skill defaults on autonomy, pushing, rebasing, merging, and review bars. `tools/install-agy.mjs` installs the plugin into Antigravity.
 
 ## 0.9.144 - remove the tdd skill and test-first sequencing
 

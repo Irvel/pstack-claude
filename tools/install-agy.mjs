@@ -92,7 +92,6 @@ try {
     "hooks/codex-hooks.json",
     "hooks/session-start.ps1",
     "hooks/session-start-context.md",
-    "package.json",
   ]) {
     rmSync(join(stageDir, rel), { recursive: true, force: true });
   }

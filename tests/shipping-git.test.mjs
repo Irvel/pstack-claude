@@ -10,12 +10,15 @@ const recipe = [...mergeSafety.matchAll(/^```sh\n([\s\S]*?)^```$/gm)]
   .map((m) => m[1]).find((block) => block.includes('git rebase'));
 if (!recipe) throw new Error('merge-safety.md has no restack recipe');
 
+// The fixtures ignore the user's git config, whose signing or hooks would
+// slow or fail each commit.
+const gitEnv = { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' };
 const run = (cwd, ...args) => execFileSync('git', args, {
-  cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
+  cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: gitEnv,
 }).trim();
 // Run the documented restack block verbatim with its variables bound.
 const runRecipe = (cwd, vars) => spawnSync('sh', ['-e', '-c', recipe], {
-  cwd, encoding: 'utf8', env: { ...process.env, ...vars },
+  cwd, encoding: 'utf8', env: { ...gitEnv, ...vars },
 });
 function fixture(body) {
   const root = mkdtempSync(join(tmpdir(), 'pstack-shipping-'));
