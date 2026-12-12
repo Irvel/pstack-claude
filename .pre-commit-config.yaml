@@ -1,7 +1,6 @@
 # Run with prek or pre-commit: `prek install` once per clone.
-# The hook is the check CI's "Generator and tests" job runs. It reads the
-# working tree, not the index, so an unstaged stamped manifest passes here and
-# still fails CI.
+# The hook reads the working tree, not the index, so an unstaged stamped
+# manifest passes here and is still missing from the commit.
 repos:
   - repo: local
     hooks:
