@@ -1,6 +1,6 @@
 {
   "name": "pstack",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Streamlined pstack engineering workflows for frontier models across Claude Code, Codex, and Antigravity: real-artifact verification, fresh-eyes review, minimal diffs, and prompt-driven autonomy.",
   "author": {
     "name": "Irvel Nduva",
