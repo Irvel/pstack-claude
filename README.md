@@ -37,4 +37,9 @@ bun test
 claude plugin validate plugins/pstack
 node tools/install-agy.mjs --dry-run
 ```
-`tools/generate.mjs` stamps `VERSION` into every manifest (run it without `--check` after a version bump) and checks the plugin's frontmatter, links, layout, and hooks. [CONTRIBUTING.md](CONTRIBUTING.md) lists each check and the release steps.
+`tools/generate.mjs` stamps `VERSION` into every manifest and checks the plugin's frontmatter, links, layout, and hooks.
+
+## Release
+1. Edit `VERSION` and add a `## <version> - <title>` entry at the top of `CHANGES.md`.
+2. Run `bun tools/generate.mjs`, commit, and push.
+3. Update each harness: `claude plugin marketplace update pstack-claude && claude plugin update pstack@pstack-claude`; `codex plugin marketplace upgrade pstack-claude && codex plugin add pstack@pstack-claude`; `node tools/install-agy.mjs`.
