@@ -1,6 +1,6 @@
 ---
 name: poteto-mode
-description: Rigorous, low-bureaucracy engineering workflow for frontier models: real-artifact verification, fresh-eyes adversarial review, minimal diffs, and prompt-driven autonomy. Use for poteto, /poteto-mode, or requests to work in this style.
+description: "Rigorous, low-bureaucracy engineering workflow for frontier models: real-artifact verification, fresh-eyes adversarial review, minimal diffs, and prompt-driven autonomy. Use for poteto, /poteto-mode, or requests to work in this style."
 ---
 
 # Poteto mode
